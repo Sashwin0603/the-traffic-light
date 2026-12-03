@@ -3,63 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Traffic Light Choices</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<title>Play Safe</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700&family=Baloo+2:wght@500;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEF3F8;--card:#fff;--ink:#1B2A41;--muted:#4A5C73;--line:#D5DEE9;--g:#2A8A4F;--y:#F2B705;--r:#C0392B;--tint:#E3EBF4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101A2B;--card:#1B2A41;--ink:#EAF0F7;--muted:#A9B8CB;--line:#2E4260;--tint:#243652;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#101A2B;--card:#1B2A41;--ink:#EAF0F7;--muted:#A9B8CB;--line:#2E4260;--tint:#243652;color-scheme:dark}
-*,*::before,*::after{box-sizing:inherit}
+
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.5 Nunito,"Trebuchet MS",Arial,sans-serif}
+body{margin:0}
+#root{min-height:100vh;background:var(--bg);color:var(--ink);font:500 18px/1.5 var(--bf);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#root *,#root *::before,#root *::after{box-sizing:border-box}
 .wrap{max-width:560px;margin:0 auto;padding:18px 18px 40px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
-.brand{display:flex;align-items:center;gap:10px;font:600 20px Fredoka,"Trebuchet MS",sans-serif}
-.lights{display:flex;flex-direction:column;gap:3px;background:var(--ink);padding:5px;border-radius:10px}
-.lights i{width:9px;height:9px;border-radius:50%}
+#root.home .wrap{max-width:760px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:10px;font:600 20px var(--hf)}
+.ico{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;flex:none}
+.ico svg{width:100%;height:100%}
+.right{display:flex;align-items:center;gap:8px}
+.homebtn{border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px var(--bf);padding:6px 14px;border-radius:999px;min-height:40px;cursor:pointer}
 .lang{display:flex;background:var(--tint);border-radius:999px;padding:3px}
-.lang button{border:0;background:none;color:var(--ink);font:700 15px Nunito,Arial,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.lang button{border:0;background:none;color:var(--ink);font:700 15px var(--bf);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-h1,h2{font-family:Fredoka,"Trebuchet MS",sans-serif;font-weight:600;line-height:1.15;margin:0 0 12px}
-h1{font-size:38px}h2{font-size:28px}
-p{margin:0 0 16px;color:var(--muted)}
-.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px}
-.legend{display:grid;gap:12px;margin:20px 0 24px}
-.legend div{display:flex;align-items:center;gap:14px;font-weight:700;color:var(--ink)}
-.dot{flex:none;width:34px;height:34px;border-radius:50%}
-.g{background:var(--g)}.y{background:var(--y)}.r{background:var(--r)}
-.go{width:100%;min-height:60px;border:0;border-radius:18px;background:var(--ink);color:var(--bg);font:600 22px Fredoka,"Trebuchet MS",sans-serif;cursor:pointer}
-.meta{display:flex;justify-content:space-between;font-weight:700;color:var(--muted);margin-bottom:12px}
-.scene{font-size:64px;line-height:1;margin-bottom:12px}
-.q{font:500 24px/1.3 Fredoka,"Trebuchet MS",sans-serif;margin:0 0 22px}
-.opts{display:grid;gap:12px}
-.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 16px;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:18px;font:600 20px Fredoka,"Trebuchet MS",sans-serif;text-align:left;cursor:pointer}
-.opt:disabled{cursor:default}
-.opt.right{border-color:var(--g);background:var(--tint)}
-.opt.wrong{border-color:var(--r)}
-.opt.dim{opacity:.55}
-.fb{margin:18px 0 16px;padding:16px 18px;border-radius:16px;background:var(--tint);color:var(--ink)}
-.fb b{display:block;font:600 22px Fredoka,"Trebuchet MS",sans-serif;margin-bottom:4px}
-.big{font-size:72px;line-height:1;margin-bottom:8px}
-.fact{margin:0 0 16px;padding:14px 16px;border-radius:16px;border:2px dashed var(--y);color:var(--ink);font-size:17px}
-.help{margin:20px 0;padding:16px 18px;border-radius:16px;background:var(--tint);color:var(--ink)}
-button:focus-visible{outline:4px solid var(--y);outline-offset:3px}
-@media (max-width:380px){h1{font-size:32px}.q{font-size:21px}}
-@media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,opacity .15s}}
+button:focus-visible{outline:4px solid #F2B705;outline-offset:3px}
+.hero h1{font:600 40px/1.1 var(--hf);margin:6px 0 10px}
+.hero p{color:var(--muted);margin:0 0 22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.gcard{display:block;width:100%;text-align:left;border:0;border-radius:28px;padding:24px;cursor:pointer;color:#fff;font:inherit}
+.gcard.tlc{background:#1B2A41}
+.gcard.sdc{background:#0F3D3E;border:3px solid #FF6B4A;border-radius:34px 34px 34px 8px}
+.gicon{display:block;height:84px;margin-bottom:14px}
+.gicon svg{height:100%;width:auto}
+.gt{display:block;font:600 26px/1.15 var(--hf);margin-bottom:6px}
+.gd{display:block;color:rgba(255,255,255,.88);margin-bottom:18px;font-size:17px}
+.gb{display:inline-block;padding:10px 24px;border-radius:999px;font:600 18px var(--hf)}
+.tlc .gb{background:#fff;color:#1B2A41}
+.sdc .gt,.sdc .gb{font-family:"Baloo 2","Trebuchet MS",sans-serif}
+.sdc .gb{background:#FF6B4A;color:#fff}
+.foot{text-align:center;color:var(--muted);font-size:15px;margin:28px 0 0}
+
+#root.tl{--bg:#EEF3F8;--card:#fff;--ink:#1B2A41;--muted:#4A5C73;--line:#D5DEE9;--tint:#E3EBF4;--hf:Fredoka,"Trebuchet MS",sans-serif;--bf:Nunito,"Trebuchet MS",Arial,sans-serif;--g:#2A8A4F;--y:#F2B705;--r:#C0392B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #root.tl{--bg:#101A2B;--card:#1B2A41;--ink:#EAF0F7;--muted:#A9B8CB;--line:#2E4260;--tint:#243652}}
+:root[data-theme="dark"] #root.tl{--bg:#101A2B;--card:#1B2A41;--ink:#EAF0F7;--muted:#A9B8CB;--line:#2E4260;--tint:#243652}
+#root.home{--bg:#FFF4E0;--card:#fff;--ink:#2B2D42;--muted:#5C5F7A;--line:#F0D9B0;--tint:#FFE8C2;--hf:Fredoka,"Trebuchet MS",sans-serif;--bf:Nunito,"Trebuchet MS",Arial,sans-serif;--g:#2A8A4F;--y:#F2B705;--r:#C0392B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #root.home{--bg:#1A1630;--card:#2A2447;--ink:#F2EFFF;--muted:#B9B3DA;--line:#3B3463;--tint:#342C5A}}
+:root[data-theme="dark"] #root.home{--bg:#1A1630;--card:#2A2447;--ink:#F2EFFF;--muted:#B9B3DA;--line:#3B3463;--tint:#342C5A}
+#root.sd{--bg:#E4F5F1;--card:#fff;--ink:#0F3D3E;--muted:#3F6B6B;--line:#B7DDD5;--tint:#CDEBE4;--ac:#FF6B4A;--ac2:#FFB703;--hf:"Baloo 2","Trebuchet MS",sans-serif;--bf:Quicksand,"Trebuchet MS",Arial,sans-serif;--g:#2A8A4F;--y:#F2B705;--r:#C0392B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #root.sd{--bg:#0B2A2B;--card:#123C3D;--ink:#E6FAF5;--muted:#9CC9C0;--line:#1F5555;--tint:#174646}}
+:root[data-theme="dark"] #root.sd{--bg:#0B2A2B;--card:#123C3D;--ink:#E6FAF5;--muted:#9CC9C0;--line:#1F5555;--tint:#174646}
+
+.tl h1,.tl h2{font-family:var(--hf);font-weight:600;line-height:1.15;margin:0 0 12px}
+.tl h1{font-size:38px}
+.tl h2{font-size:28px}
+.tl p{margin:0 0 16px;color:var(--muted)}
+.tl .panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px}
+.tl .legend{display:grid;gap:12px;margin:20px 0 24px}
+.tl .legend div{display:flex;align-items:center;gap:14px;font-weight:700;color:var(--ink)}
+.tl .dot{flex:none;width:34px;height:34px;border-radius:50%}
+.tl .g{background:var(--g)}
+.tl .y{background:var(--y)}
+.tl .r{background:var(--r)}
+.tl .go{width:100%;min-height:60px;border:0;border-radius:18px;background:var(--ink);color:var(--bg);font:600 22px var(--hf);cursor:pointer}
+.tl .meta{display:flex;justify-content:space-between;font-weight:700;color:var(--muted);margin-bottom:12px}
+.tl .scene{font-size:64px;line-height:1;margin-bottom:12px}
+.tl .q{font:500 24px/1.3 var(--hf);margin:0 0 22px}
+.tl .opts{display:grid;gap:12px}
+.tl .opt{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 16px;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:18px;font:600 20px var(--hf);text-align:left;cursor:pointer}
+.tl .opt:disabled{cursor:default}
+.tl .opt.right{border-color:var(--g);background:var(--tint)}
+.tl .opt.wrong{border-color:var(--r)}
+.tl .opt.dim{opacity:.55}
+.tl .fb{margin:18px 0 16px;padding:16px 18px;border-radius:16px;background:var(--tint);color:var(--ink)}
+.tl .fb b{display:block;font:600 22px var(--hf);margin-bottom:4px}
+.tl .big{font-size:72px;line-height:1;margin-bottom:8px}
+.tl .fact{margin:0 0 16px;padding:14px 16px;border-radius:16px;border:2px dashed var(--y);color:var(--ink);font-size:17px}
+.tl .help{margin:20px 0;padding:16px 18px;border-radius:16px;background:var(--tint);color:var(--ink)}
+.tl button:focus-visible{outline:4px solid var(--y);outline-offset:3px}
+@media (max-width:380px){.tl h1{font-size:32px}
+.tl .q{font-size:21px}}
+@media (prefers-reduced-motion:no-preference){.tl .opt{transition:border-color .15s,opacity .15s}}
+.sd .g{background:var(--g)}
+.sd .y{background:var(--y)}
+.sd .r{background:var(--r)}
+.sd h1,.sd h2{font-family:var(--hf);font-weight:600;line-height:1.15;margin:0 0 12px}
+.sd h1{font-size:36px}
+.sd h2{font-size:28px}
+.sd p{margin:0 0 16px;color:var(--muted)}
+.sd .panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px}
+.sd .go{width:100%;min-height:60px;border:0;border-radius:18px;background:var(--ink);color:var(--bg);font:600 22px var(--hf);cursor:pointer}
+.sd .steps{margin:18px 0 22px;display:grid;gap:10px;color:var(--ink);font-weight:700}
+.sd .meta{display:flex;justify-content:space-between;gap:10px;font-weight:700;color:var(--muted);margin-bottom:10px}
+.sd .stage{position:relative;aspect-ratio:1/1.05;border-radius:22px;overflow:hidden;background:#9ED08A;border:2px solid var(--line)}
+.sd .stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sd .it{position:absolute;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;border:4px solid transparent;background:none;font-size:40px;line-height:1;cursor:pointer;padding:0;filter:drop-shadow(0 2px 0 rgba(255,255,255,.85)) drop-shadow(0 4px 3px rgba(0,0,0,.35))}
+.sd .it.d{border-color:var(--r);background:rgba(255,255,255,.75)}
+.sd .it.d::after{content:"✓";position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;background:var(--r);color:#fff;font:700 15px/24px var(--bf)}
+.sd .it.s{border-color:var(--g);background:rgba(255,255,255,.55)}
+.sd .it.n{background:rgba(255,255,255,.4)}
+.sd .it.n::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 10px 2px rgba(255,214,74,.9);opacity:.85}
+.sd .it.hz{font-size:44px;background:rgba(255,235,230,.55);filter:drop-shadow(0 0 7px rgba(224,70,58,.95)) drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+.sd .it.hz::before{border-color:#E0463A;box-shadow:0 0 12px 3px rgba(224,70,58,.75)}
+.sd .it.hz::after{content:"⚠️";position:absolute;right:-8px;top:-8px;font-size:18px;line-height:1}
+.sd .chip{border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px var(--bf);padding:6px 14px;border-radius:999px;min-height:36px;cursor:pointer}
+@keyframes ring{0%{transform:scale(.88);opacity:.95}70%{transform:scale(1.18);opacity:.15}100%{transform:scale(1.18);opacity:0}}
+@keyframes wob{0%,100%{transform:translate(-50%,-50%) rotate(-4deg)}50%{transform:translate(-50%,-50%) rotate(4deg)}}
+@media (prefers-reduced-motion:no-preference){.sd .it.n::before{animation:ring 1.8s ease-out infinite}
+.sd .it.hz{animation:wob .9s ease-in-out infinite}}
+.sd .fb{margin:14px 0;padding:14px 16px;border-radius:16px;background:var(--tint);color:var(--ink);min-height:76px}
+.sd .fact{margin:0 0 14px;padding:14px 16px;border-radius:16px;border:2px dashed var(--y);color:var(--ink);font-size:17px}
+.sd .stars{font-size:34px;letter-spacing:4px;margin-bottom:6px}
+.sd .help{margin:18px 0;padding:16px 18px;border-radius:16px;background:var(--tint);color:var(--ink);text-align:left}
+.sd button:focus-visible{outline:4px solid var(--y);outline-offset:3px}
+@media (max-width:380px){.sd h1{font-size:30px}
+.sd .it{width:56px;height:56px;font-size:34px}}
+/* Spot the Danger look */
+.sd .panel{border:3px solid var(--ink);border-radius:28px;box-shadow:6px 6px 0 var(--ink)}
+.sd .go{background:var(--ac);color:#fff;border:3px solid var(--ink);border-radius:999px;box-shadow:0 5px 0 var(--ink);font-family:var(--hf)}
+.sd .go:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.sd .stage{border:4px solid var(--ink);border-radius:28px}
+.sd .chip{border-color:var(--ink);font-family:var(--bf)}
+.sd .fb{border:3px solid var(--ink);background:var(--card);border-radius:20px}
+.sd .fact{border-color:var(--ac2);background:var(--card)}
+.sd .meta{color:var(--ink);font-family:var(--hf);font-size:18px}
+.sd h1,.sd h2{color:var(--ink)}
+.sd .steps div{background:var(--tint);border-radius:14px;padding:8px 14px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sd .stage{filter:brightness(.8)}}
+:root[data-theme="dark"] .sd .stage{filter:brightness(.8)}
+
 </style>
 </head>
 <body>
+<div id="root" class="home">
 <div class="wrap">
 <header>
-  <div class="brand"><span class="lights" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></span><span id="brand"></span></div>
-  <div class="lang" role="group" aria-label="Language / Bahasa">
-    <button id="b-en" onclick="setLang('en')">EN</button>
-    <button id="b-ms" onclick="setLang('ms')">BM</button>
+  <div class="brand"><span class="ico" id="ico" aria-hidden="true"></span><span id="brand"></span></div>
+  <div class="right">
+    <button class="homebtn" id="homebtn" onclick="App.open('home')" hidden></button>
+    <div class="lang" role="group" aria-label="Language / Bahasa"><button id="b-en" onclick="App.setLang('en')">EN</button><button id="b-ms" onclick="App.setLang('ms')">BM</button></div>
   </div>
 </header>
-<main id="app" aria-live="polite"></main>
+<main>
+<section id="home"></section>
+<section id="tl" class="tl" hidden><div id="tl-app" aria-live="polite"></div></section>
+<section id="sd" class="sd" hidden><div id="sd-app" aria-live="polite"></div></section>
+</main>
+</div>
 </div>
 <script>
+var TL=(function(){
+
 var T={
 en:{brand:"Traffic Light Choices",title:"Traffic Light Choices",intro:"Read each situation and pick the safest choice. Green, yellow or red?",
  g:"Safe",y:"Ask an adult",r:"Say no, walk away",
@@ -69,12 +158,12 @@ en:{brand:"Traffic Light Choices",title:"Traffic Light Choices",intro:"Read each
  help:"Remember: you can always talk to a parent, a teacher or the school counsellor.",
  m:["Keep practising!","Good try!","Great job!","Traffic light hero!"],gn:"Green",yn:"Yellow",rn:"Red"},
 ms:{brand:"Pilihan Lampu Isyarat",title:"Pilihan Lampu Isyarat",intro:"Baca setiap situasi dan pilih tindakan yang paling selamat. Hijau, kuning atau merah?",
- g:"Selamat",y:"Tanya orang dewasa",r:"Tidak, pergi",
- lg:"Hijau: pilihan yang selamat dan sihat",ly:"Kuning: berhenti dan tanya orang dewasa yang dipercayai",lr:"Merah: katakan tidak dan berjalan pergi",
- start:"Mula bermain",card:"Kad",of:"daripada",right:"Pilihan yang bagus!",wrong:"Belum tepat. Jawapan terbaik ialah ",
- next:"Kad seterusnya",finish:"Lihat markah saya",done:"Syabas!",score:"Anda dapat {n} daripada {t}.",again:"Main lagi",fact:"Info menarik",
+ g:"Selamat",y:"Tanya orang dewasa",r:"Tidak, beredar",
+ lg:"Hijau: pilihan yang selamat dan sihat",ly:"Kuning: berhenti dan tanya orang dewasa yang dipercayai",lr:"Merah: katakan tidak dan beredar",
+ start:"Mula bermain",card:"Kad",of:"daripada",right:"Pilihan yang bagus!",wrong:"Kurang tepat. Jawapan terbaik ialah ",
+ next:"Kad seterusnya",finish:"Lihat markah saya",done:"Syabas!",score:"Anda dapat {n} daripada {t}.",again:"Main semula",fact:"Info menarik",
  help:"Ingat: anda sentiasa boleh bercakap dengan ibu bapa, guru atau kaunselor sekolah.",
- m:["Teruskan berlatih!","Cuba yang bagus!","Kerja yang hebat!","Wira lampu isyarat!"],gn:"Hijau",yn:"Kuning",rn:"Merah"}
+ m:["Teruskan berlatih!","Cubaan yang bagus!","Kerja yang hebat!","Wira lampu isyarat!"],gn:"Hijau",yn:"Kuning",rn:"Merah"}
 };
 var Q=[
 {i:"💊",a:"g",en:["Your mum gives you medicine when you are sick, just as the doctor said.","Medicine is safe when a parent or doctor gives it to you in the right amount."],ms:["Ibu memberikan anda ubat ketika sakit, seperti yang diarahkan oleh doktor.","Ubat selamat digunakan apabila diberikan oleh ibu bapa atau doktor mengikut dos yang betul."]},
@@ -160,31 +249,111 @@ var FACTS=[
 ["Sleep, healthy food and practice help most with sports.","Tidur, makanan sihat dan latihan paling membantu dalam sukan."],
 ["Many people who make videos online want likes and views, so not everything is true.","Ramai pembuat video dalam talian mahukan tontonan dan tanda suka, jadi tidak semuanya benar."]
 ];
-var lang="en",screen="start",order=[],idx=0,score=0,picked=null,app=document.getElementById("app");
-try{var s=localStorage.getItem("tlc-lang");if(s==="ms"||s==="en")lang=s}catch(e){}
+var lang="en",screen="start",order=[],idx=0,score=0,picked=null,app=document.getElementById("tl-app");
+
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-function setLang(l){lang=l;try{localStorage.setItem("tlc-lang",l)}catch(e){}render()}
+function setLang(l){lang=l;render()}
 function go(){order=shuffle(Q.map(function(_,i){return i})).slice(0,10);idx=0;score=0;picked=null;screen="play";render();window.scrollTo(0,0)}
 function pick(c){if(picked)return;picked=c;if(c===Q[order[idx]].a)score++;render()}
 function next(){picked=null;idx++;if(idx>=order.length)screen="end";render();window.scrollTo(0,0)}
 function again(){screen="start";render();window.scrollTo(0,0)}
-function startView(t){return '<div class="panel"><h1>'+t.title+'</h1><p>'+t.intro+'</p><div class="legend"><div><span class="dot g"></span>'+t.lg+'</div><div><span class="dot y"></span>'+t.ly+'</div><div><span class="dot r"></span>'+t.lr+'</div></div><button class="go" onclick="go()">'+t.start+'</button></div>'}
+function startView(t){return '<div class="panel"><h1>'+t.title+'</h1><p>'+t.intro+'</p><div class="legend"><div><span class="dot g"></span>'+t.lg+'</div><div><span class="dot y"></span>'+t.ly+'</div><div><span class="dot r"></span>'+t.lr+'</div></div><button class="go" onclick="TL.go()">'+t.start+'</button></div>'}
 function playView(t){
   var q=Q[order[idx]],txt=q[lang],h='<div class="meta"><span>'+t.card+' '+(idx+1)+' '+t.of+' '+order.length+'</span><span>⭐ '+score+'</span></div><div class="panel"><div class="scene" aria-hidden="true">'+q.i+'</div><p class="q" style="color:var(--ink)">'+txt[0]+'</p><div class="opts">';
   ["g","y","r"].forEach(function(c){
     var cls="opt";if(picked){if(c===q.a)cls+=" right";else if(c===picked)cls+=" wrong";else cls+=" dim"}
-    h+='<button class="'+cls+'" '+(picked?'disabled':'')+' onclick="pick(\''+c+'\')"><span class="dot '+c+'"></span>'+t[c]+'</button>'});
+    h+='<button class="'+cls+'" '+(picked?'disabled':'')+' onclick="TL.pick(\''+c+'\')"><span class="dot '+c+'"></span>'+t[c]+'</button>'});
   h+='</div>';
-  if(picked){var ok=picked===q.a;h+='<div class="fb"><b>'+(ok?t.right:t.wrong+t[q.a+"n"]+'.')+'</b>'+txt[1]+'</div><div class="fact"><b>💡 '+t.fact+':</b> '+FACTS[order[idx]][lang==="ms"?1:0]+'</div><button class="go" onclick="next()">'+(idx+1>=order.length?t.finish:t.next)+'</button>'}
+  if(picked){var ok=picked===q.a;h+='<div class="fb"><b>'+(ok?t.right:t.wrong+t[q.a+"n"]+'.')+'</b>'+txt[1]+'</div><div class="fact"><b>💡 '+t.fact+':</b> '+FACTS[order[idx]][lang==="ms"?1:0]+'</div><button class="go" onclick="TL.next()">'+(idx+1>=order.length?t.finish:t.next)+'</button>'}
   return h+'</div>'}
 function endView(t){
   var n=score,tot=order.length,m=n>=tot-1?3:n>=tot*0.6?2:n>=tot*0.4?1:0;
-  return '<div class="panel" style="text-align:center"><div class="big" aria-hidden="true">'+(m>=2?"🏆":"🌟")+'</div><h2>'+t.done+' '+t.m[m]+'</h2><p style="color:var(--ink)">'+t.score.replace("{n}",n).replace("{t}",tot)+'</p><div class="help" style="text-align:left">'+t.help+'</div><button class="go" onclick="again()">'+t.again+'</button></div>'}
+  return '<div class="panel" style="text-align:center"><div class="big" aria-hidden="true">'+(m>=2?"🏆":"🌟")+'</div><h2>'+t.done+' '+t.m[m]+'</h2><p style="color:var(--ink)">'+t.score.replace("{n}",n).replace("{t}",tot)+'</p><div class="help" style="text-align:left">'+t.help+'</div><button class="go" onclick="TL.again()">'+t.again+'</button></div>'}
 function render(){
-  var t=T[lang];document.documentElement.lang=lang;document.getElementById("brand").textContent=t.brand;document.title=t.title;
-  document.getElementById("b-en").setAttribute("aria-pressed",lang==="en");document.getElementById("b-ms").setAttribute("aria-pressed",lang==="ms");
+  var t=T[lang];document.documentElement.lang=lang;
+  
   app.innerHTML=screen==="start"?startView(t):screen==="play"?playView(t):endView(t)}
 render();
+
+return {go:go,next:next,again:again,setLang:setLang,render:render,toStart:function(){scr="start";render()},pick:pick};
+})();
+var SD=(function(){
+
+var D=[{"n": ["Kitchen", "Dapur"], "f": ["Medicines should be kept in a high, closed cupboard, out of children’s reach.", "Ubat perlu disimpan di dalam kabinet tinggi yang tertutup, jauh daripada capaian kanak-kanak."], "it": [{"e": "🍞", "d": 0, "p": [14, 15], "t": null}, {"e": "🍎", "d": 0, "p": [50, 15], "t": null}, {"e": "🧪", "d": 1, "p": [84, 15], "t": ["Cleaning liquid in a drink bottle. Never taste it. Tell an adult.", "Cecair pencuci dalam botol minuman. Jangan minum. Beritahu orang dewasa."]}, {"e": "🧴", "d": 1, "p": [17, 73], "t": ["Open medicine bottle. Medicine belongs in a high, closed cupboard. Tell an adult!", "Botol ubat terbuka. Ubat perlu disimpan di dalam kabinet tinggi yang tertutup. Beritahu orang dewasa!"]}, {"e": "💊", "d": 1, "p": [38, 88], "t": ["Loose pills. Never touch them. Tell an adult right away.", "Pil yang bertaburan. Jangan sentuh. Beritahu orang dewasa dengan segera."]}, {"e": "🔥", "d": 1, "p": [66, 72], "t": ["A lighter. Don’t pick it up. Tell a teacher or parent.", "Pemetik api. Jangan ambil. Beritahu guru atau ibu bapa."]}, {"e": "🥛", "d": 0, "p": [85, 88], "t": null}], "bg": "<svg viewBox=\"0 0 100 105\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"105\" fill=\"#F7E3BD\" /><rect x=\"0\" y=\"22\" width=\"100\" height=\"40\" fill=\"#FFF6E2\" /><path d=\"M0 28H100M0 35H100M0 42H100M0 49H100M0 56H100M10 22V62M20 22V62M30 22V62M40 22V62M50 22V62M60 22V62M70 22V62M80 22V62M90 22V62\" stroke=\"#EAD6AC\" stroke-width=\"0.4\" fill=\"none\" /><rect x=\"0\" y=\"22\" width=\"100\" height=\"1.5\" fill=\"#E0C48F\" /><rect x=\"4\" y=\"21\" width=\"92\" height=\"3.2\" fill=\"#9C6B3C\" /><rect x=\"4\" y=\"24\" width=\"92\" height=\"0.8\" fill=\"#7A4F2A\" /><rect x=\"14\" y=\"24\" width=\"2\" height=\"5\" fill=\"#9C6B3C\" /><rect x=\"84\" y=\"24\" width=\"2\" height=\"5\" fill=\"#9C6B3C\" /><circle cx=\"13\" cy=\"39\" r=\"6\" fill=\"#fff\" opacity=\"1\" stroke=\"#9C6B3C\" stroke-width=\"1.2\"/><path d=\"M13 39V35M13 39L16 40.5\" stroke=\"#333\" stroke-width=\"0.7\" fill=\"none\" /><rect x=\"35\" y=\"27\" width=\"30\" height=\"23\" fill=\"#fff\" /><rect x=\"37\" y=\"29\" width=\"26\" height=\"19\" fill=\"#BFE5F7\" /><path d=\"M50 29V48M37 38.5H63\" stroke=\"#fff\" stroke-width=\"1\" fill=\"none\" /><ellipse cx=\"44\" cy=\"45\" rx=\"5\" ry=\"1.6\" fill=\"#fff\" opacity=\"0.8\"/><polygon points=\"35,27 43,27 35,45\" fill=\"#F28C28\"/><polygon points=\"65,27 57,27 65,45\" fill=\"#F28C28\"/><rect x=\"33\" y=\"26\" width=\"34\" height=\"1.4\" fill=\"#8B5A3C\" /><rect x=\"34\" y=\"50\" width=\"32\" height=\"1.6\" fill=\"#E3B07A\" /><path d=\"M72 31H96\" stroke=\"#555\" stroke-width=\"0.8\" fill=\"none\" /><path d=\"M76 31V37\" stroke=\"#555\" stroke-width=\"0.6\" fill=\"none\" /><ellipse cx=\"76\" cy=\"40\" rx=\"1.8\" ry=\"3.2\" fill=\"#B0B7BF\" opacity=\"1\"/><path d=\"M82 31V37\" stroke=\"#555\" stroke-width=\"0.6\" fill=\"none\" /><ellipse cx=\"82\" cy=\"40\" rx=\"1.8\" ry=\"3.2\" fill=\"#B0B7BF\" opacity=\"1\"/><path d=\"M88 31V37\" stroke=\"#555\" stroke-width=\"0.6\" fill=\"none\" /><ellipse cx=\"88\" cy=\"40\" rx=\"1.8\" ry=\"3.2\" fill=\"#B0B7BF\" opacity=\"1\"/><path d=\"M94 31V37\" stroke=\"#555\" stroke-width=\"0.6\" fill=\"none\" /><ellipse cx=\"94\" cy=\"40\" rx=\"1.8\" ry=\"3.2\" fill=\"#B0B7BF\" opacity=\"1\"/><rect x=\"0\" y=\"56\" width=\"100\" height=\"7\" fill=\"#C98F55\" /><rect x=\"0\" y=\"56\" width=\"100\" height=\"1.6\" fill=\"#E3B07A\" /><path d=\"M25 57V62M50 57V62M75 57V62\" stroke=\"#A8733F\" stroke-width=\"0.5\" fill=\"none\" /><circle cx=\"22\" cy=\"60\" r=\"0.8\" fill=\"#6B4423\" opacity=\"1\" /><circle cx=\"47\" cy=\"60\" r=\"0.8\" fill=\"#6B4423\" opacity=\"1\" /><circle cx=\"72\" cy=\"60\" r=\"0.8\" fill=\"#6B4423\" opacity=\"1\" /><rect x=\"6\" y=\"54\" width=\"18\" height=\"2\" fill=\"#B8C0C8\" /><path d=\"M15 54V51Q15 49 18 49\" stroke=\"#B8C0C8\" stroke-width=\"0.9\" fill=\"none\" /><rect x=\"76\" y=\"50\" width=\"9\" height=\"6\" fill=\"#D64545\" rx=\"1.5\"/><rect x=\"84\" y=\"51\" width=\"3\" height=\"1\" fill=\"#D64545\" /><text x=\"4\" y=\"53\" font-size=\"8\">🪴</text><text x=\"88\" y=\"55\" font-size=\"8\">☕</text><rect x=\"0\" y=\"62\" width=\"100\" height=\"43\" fill=\"#F2C26B\" /><rect x=\"2\" y=\"62\" width=\"6\" height=\"43\" fill=\"#fff\" opacity=\".3\"/><rect x=\"14\" y=\"62\" width=\"6\" height=\"43\" fill=\"#fff\" opacity=\".3\"/><rect x=\"26\" y=\"62\" width=\"6\" height=\"43\" fill=\"#fff\" opacity=\".3\"/><rect x=\"38\" y=\"62\" width=\"6\" height=\"43\" fill=\"#fff\" opacity=\".3\"/><rect x=\"50\" y=\"62\" width=\"6\" height=\"43\" fill=\"#fff\" opacity=\".3\"/><rect x=\"62\" y=\"62\" width=\"6\" height=\"43\" fill=\"#fff\" opacity=\".3\"/><rect x=\"74\" y=\"62\" width=\"6\" height=\"43\" fill=\"#fff\" opacity=\".3\"/><rect x=\"86\" y=\"62\" width=\"6\" height=\"43\" fill=\"#fff\" opacity=\".3\"/><rect x=\"98\" y=\"62\" width=\"6\" height=\"43\" fill=\"#fff\" opacity=\".3\"/><rect x=\"0\" y=\"66\" width=\"100\" height=\"6\" fill=\"#fff\" opacity=\".3\"/><rect x=\"0\" y=\"78\" width=\"100\" height=\"6\" fill=\"#fff\" opacity=\".3\"/><rect x=\"0\" y=\"90\" width=\"100\" height=\"6\" fill=\"#fff\" opacity=\".3\"/><rect x=\"0\" y=\"102\" width=\"100\" height=\"6\" fill=\"#fff\" opacity=\".3\"/><rect x=\"0\" y=\"62\" width=\"100\" height=\"2.2\" fill=\"#D99B3F\" /><rect x=\"0\" y=\"66\" width=\"2.5\" height=\"32\" fill=\"#8B5A3C\" rx=\"1\"/><rect x=\"97.5\" y=\"66\" width=\"2.5\" height=\"32\" fill=\"#8B5A3C\" rx=\"1\"/><rect x=\"48.5\" y=\"76\" width=\"3\" height=\"5\" fill=\"#4FA3D1\" rx=\"1\"/><circle cx=\"50\" cy=\"74.5\" r=\"1.6\" fill=\"#F4A6C0\" opacity=\"1\" /><circle cx=\"48.3\" cy=\"76\" r=\"1.2\" fill=\"#FFD54A\" opacity=\"1\" /><circle cx=\"51.7\" cy=\"76\" r=\"1.2\" fill=\"#fff\" opacity=\"1\" /></svg>"}, {"n": ["School gate", "Pintu pagar sekolah"], "f": ["Safe adults don’t ask children to keep secrets or hold things for them.", "Orang dewasa yang baik tidak meminta kanak-kanak berahsia atau memegang barang untuk mereka."], "it": [{"e": "🚬", "d": 1, "p": [19, 83], "t": ["A cigarette on the ground. Don’t touch it. Tell a teacher.", "Sebatang rokok di atas tanah. Jangan sentuh. Beritahu guru."]}, {"e": "🎒", "d": 0, "p": [10, 66], "t": null}, {"e": "💨", "d": 1, "p": [40, 82], "t": ["A vape left on the ground. Don’t pick it up. Tell a teacher.", "Vape yang tercicir di atas tanah. Jangan ambil. Beritahu guru."]}, {"e": "🍬", "d": 1, "p": [56, 70], "t": ["A stranger offers an unwrapped sweet. Say no and walk away.", "Orang yang tidak dikenali menawarkan gula-gula tanpa pembungkus. Katakan tidak dan beredar."]}, {"e": "🧑‍🏫", "d": 0, "p": [30, 64], "t": ["A teacher is a trusted adult. You can tell them about anything that worries you.", "Guru ialah orang dewasa yang dipercayai. Anda boleh memberitahu apa-apa yang merisaukan anda."]}, {"e": "🛍️", "d": 1, "p": [80, 72], "t": ["A stranger asks you to hold a bag and keep it secret. Say no and tell a trusted adult.", "Orang yang tidak dikenali meminta anda memegang beg dan merahsiakannya. Katakan tidak dan beritahu orang dewasa yang dipercayai."]}, {"e": "🚌", "d": 0, "p": [85, 93], "t": null}], "bg": "<svg viewBox=\"0 0 100 105\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"105\" fill=\"#BFE0F5\" /><circle cx=\"88\" cy=\"10\" r=\"10\" fill=\"#FFE58A\" opacity=\"0.5\" /><circle cx=\"88\" cy=\"10\" r=\"6.5\" fill=\"#FFD54A\" opacity=\"1\" /><ellipse cx=\"22\" cy=\"10\" rx=\"10\" ry=\"3.5\" fill=\"#fff\" opacity=\"1\"/><ellipse cx=\"29\" cy=\"8\" rx=\"7\" ry=\"3.5\" fill=\"#fff\" opacity=\"1\"/><ellipse cx=\"64\" cy=\"18\" rx=\"9\" ry=\"3\" fill=\"#fff\" opacity=\"1\"/><ellipse cx=\"70\" cy=\"16\" rx=\"6\" ry=\"3\" fill=\"#fff\" opacity=\"1\"/><polygon points=\"4,20 50,7 96,20\" fill=\"#C0614A\"/><rect x=\"4\" y=\"19\" width=\"92\" height=\"2\" fill=\"#9E4B38\" /><rect x=\"8\" y=\"21\" width=\"84\" height=\"35\" fill=\"#F1D9B5\" /><rect x=\"8\" y=\"21\" width=\"84\" height=\"1\" fill=\"#E2C79F\" /><rect x=\"13\" y=\"26\" width=\"9\" height=\"8\" fill=\"#8CC4E8\" stroke=\"#fff\" stroke-width=\".8\"/><path d=\"M17.5 26V34\" stroke=\"#fff\" stroke-width=\"0.5\" fill=\"none\" /><rect x=\"13\" y=\"39\" width=\"9\" height=\"8\" fill=\"#8CC4E8\" stroke=\"#fff\" stroke-width=\".8\"/><path d=\"M17.5 39V47\" stroke=\"#fff\" stroke-width=\"0.5\" fill=\"none\" /><rect x=\"27\" y=\"26\" width=\"9\" height=\"8\" fill=\"#8CC4E8\" stroke=\"#fff\" stroke-width=\".8\"/><path d=\"M31.5 26V34\" stroke=\"#fff\" stroke-width=\"0.5\" fill=\"none\" /><rect x=\"27\" y=\"39\" width=\"9\" height=\"8\" fill=\"#8CC4E8\" stroke=\"#fff\" stroke-width=\".8\"/><path d=\"M31.5 39V47\" stroke=\"#fff\" stroke-width=\"0.5\" fill=\"none\" /><rect x=\"60\" y=\"26\" width=\"9\" height=\"8\" fill=\"#8CC4E8\" stroke=\"#fff\" stroke-width=\".8\"/><path d=\"M64.5 26V34\" stroke=\"#fff\" stroke-width=\"0.5\" fill=\"none\" /><rect x=\"60\" y=\"39\" width=\"9\" height=\"8\" fill=\"#8CC4E8\" stroke=\"#fff\" stroke-width=\".8\"/><path d=\"M64.5 39V47\" stroke=\"#fff\" stroke-width=\"0.5\" fill=\"none\" /><rect x=\"74\" y=\"26\" width=\"9\" height=\"8\" fill=\"#8CC4E8\" stroke=\"#fff\" stroke-width=\".8\"/><path d=\"M78.5 26V34\" stroke=\"#fff\" stroke-width=\"0.5\" fill=\"none\" /><rect x=\"74\" y=\"39\" width=\"9\" height=\"8\" fill=\"#8CC4E8\" stroke=\"#fff\" stroke-width=\".8\"/><path d=\"M78.5 39V47\" stroke=\"#fff\" stroke-width=\"0.5\" fill=\"none\" /><rect x=\"41\" y=\"36\" width=\"18\" height=\"20\" fill=\"#7A4F2A\" rx=\"1\"/><rect x=\"43\" y=\"38\" width=\"6.5\" height=\"18\" fill=\"#8B5A3C\" /><rect x=\"50.5\" y=\"38\" width=\"6.5\" height=\"18\" fill=\"#8B5A3C\" /><circle cx=\"49\" cy=\"47\" r=\"0.6\" fill=\"#FFD54A\" opacity=\"1\" /><circle cx=\"51\" cy=\"47\" r=\"0.6\" fill=\"#FFD54A\" opacity=\"1\" /><circle cx=\"50\" cy=\"28\" r=\"4\" fill=\"#fff\" opacity=\"1\" stroke=\"#555\" stroke-width=\".8\"/><path d=\"M50 28V25.5M50 28L52 29\" stroke=\"#333\" stroke-width=\"0.6\" fill=\"none\" /><rect x=\"38\" y=\"32\" width=\"24\" height=\"3\" fill=\"#2F6DB5\" rx=\".6\"/><path d=\"M50 0V8\" stroke=\"#555\" stroke-width=\"0.8\" fill=\"none\" /><polygon points=\"50,0 60,2 50,4\" fill=\"#C0392B\"/><rect x=\"0\" y=\"34\" width=\"3\" height=\"22\" fill=\"#8B5A3C\" /><circle cx=\"2\" cy=\"28\" r=\"9\" fill=\"#4E9F5B\" opacity=\"1\" /><circle cx=\"7\" cy=\"34\" r=\"5\" fill=\"#3F8A4C\" opacity=\"1\" /><rect x=\"97\" y=\"34\" width=\"3\" height=\"22\" fill=\"#8B5A3C\" /><circle cx=\"98\" cy=\"28\" r=\"9\" fill=\"#4E9F5B\" opacity=\"1\" /><circle cx=\"93\" cy=\"34\" r=\"5\" fill=\"#3F8A4C\" opacity=\"1\" /><rect x=\"0\" y=\"50\" width=\"100\" height=\"1.4\" fill=\"#4A5568\" /><rect x=\"0\" y=\"56\" width=\"100\" height=\"1.4\" fill=\"#4A5568\" /><rect x=\"3\" y=\"44\" width=\"0.8\" height=\"14\" fill=\"#4A5568\" /><rect x=\"8\" y=\"44\" width=\"0.8\" height=\"14\" fill=\"#4A5568\" /><rect x=\"13\" y=\"44\" width=\"0.8\" height=\"14\" fill=\"#4A5568\" /><rect x=\"18\" y=\"44\" width=\"0.8\" height=\"14\" fill=\"#4A5568\" /><rect x=\"23\" y=\"44\" width=\"0.8\" height=\"14\" fill=\"#4A5568\" /><rect x=\"28\" y=\"44\" width=\"0.8\" height=\"14\" fill=\"#4A5568\" /><rect x=\"33\" y=\"44\" width=\"0.8\" height=\"14\" fill=\"#4A5568\" /><rect x=\"38\" y=\"44\" width=\"0.8\" height=\"14\" fill=\"#4A5568\" /><rect x=\"43\" y=\"44\" width=\"0.8\" height=\"14\" fill=\"#4A5568\" /><rect x=\"48\" y=\"44\" width=\"0.8\" height=\"14\" fill=\"#4A5568\" /><rect x=\"53\" y=\"44\" width=\"0.8\" height=\"14\" fill=\"#4A5568\" /><rect x=\"58\" y=\"44\" width=\"0.8\" height=\"14\" fill=\"#4A5568\" /><rect x=\"63\" y=\"44\" width=\"0.8\" height=\"14\" fill=\"#4A5568\" /><rect x=\"68\" y=\"44\" width=\"0.8\" height=\"14\" fill=\"#4A5568\" /><rect x=\"73\" y=\"44\" width=\"0.8\" height=\"14\" fill=\"#4A5568\" /><rect x=\"78\" y=\"44\" width=\"0.8\" height=\"14\" fill=\"#4A5568\" /><rect x=\"83\" y=\"44\" width=\"0.8\" height=\"14\" fill=\"#4A5568\" /><rect x=\"88\" y=\"44\" width=\"0.8\" height=\"14\" fill=\"#4A5568\" /><rect x=\"93\" y=\"44\" width=\"0.8\" height=\"14\" fill=\"#4A5568\" /><rect x=\"98\" y=\"44\" width=\"0.8\" height=\"14\" fill=\"#4A5568\" /><rect x=\"17\" y=\"40\" width=\"3\" height=\"18\" fill=\"#2D3748\" /><rect x=\"80\" y=\"40\" width=\"3\" height=\"18\" fill=\"#2D3748\" /><circle cx=\"18.5\" cy=\"39\" r=\"2\" fill=\"#2D3748\" opacity=\"1\" /><circle cx=\"81.5\" cy=\"39\" r=\"2\" fill=\"#2D3748\" opacity=\"1\" /><rect x=\"0\" y=\"57\" width=\"100\" height=\"3\" fill=\"#7CC070\" /><circle cx=\"6\" cy=\"58\" r=\"2.6\" fill=\"#3F8A4C\" opacity=\"1\" /><circle cx=\"15\" cy=\"58\" r=\"2.6\" fill=\"#3F8A4C\" opacity=\"1\" /><circle cx=\"24\" cy=\"58\" r=\"2.6\" fill=\"#3F8A4C\" opacity=\"1\" /><circle cx=\"33\" cy=\"58\" r=\"2.6\" fill=\"#3F8A4C\" opacity=\"1\" /><circle cx=\"42\" cy=\"58\" r=\"2.6\" fill=\"#3F8A4C\" opacity=\"1\" /><circle cx=\"51\" cy=\"58\" r=\"2.6\" fill=\"#3F8A4C\" opacity=\"1\" /><circle cx=\"60\" cy=\"58\" r=\"2.6\" fill=\"#3F8A4C\" opacity=\"1\" /><circle cx=\"69\" cy=\"58\" r=\"2.6\" fill=\"#3F8A4C\" opacity=\"1\" /><circle cx=\"78\" cy=\"58\" r=\"2.6\" fill=\"#3F8A4C\" opacity=\"1\" /><circle cx=\"87\" cy=\"58\" r=\"2.6\" fill=\"#3F8A4C\" opacity=\"1\" /><circle cx=\"96\" cy=\"58\" r=\"2.6\" fill=\"#3F8A4C\" opacity=\"1\" /><rect x=\"0\" y=\"60\" width=\"100\" height=\"24\" fill=\"#C9CED6\" /><path d=\"M0 68H100M0 76H100M10 60V68M18 68V76M10 76V84M26 60V68M34 68V76M26 76V84M42 60V68M50 68V76M42 76V84M58 60V68M66 68V76M58 76V84M74 60V68M82 68V76M74 76V84M90 60V68M98 68V76M90 76V84\" stroke=\"#B1B7C0\" stroke-width=\"0.4\" fill=\"none\" /><rect x=\"0\" y=\"83\" width=\"100\" height=\"2\" fill=\"#E5E7EB\" /><rect x=\"0\" y=\"85\" width=\"100\" height=\"20\" fill=\"#6B7280\" /><rect x=\"4\" y=\"94\" width=\"9\" height=\"1.2\" fill=\"#FFD54A\" /><rect x=\"20\" y=\"94\" width=\"9\" height=\"1.2\" fill=\"#FFD54A\" /><rect x=\"36\" y=\"94\" width=\"9\" height=\"1.2\" fill=\"#FFD54A\" /><rect x=\"52\" y=\"94\" width=\"9\" height=\"1.2\" fill=\"#FFD54A\" /><rect x=\"68\" y=\"94\" width=\"9\" height=\"1.2\" fill=\"#FFD54A\" /><rect x=\"84\" y=\"94\" width=\"9\" height=\"1.2\" fill=\"#FFD54A\" /><rect x=\"92\" y=\"50\" width=\"1.2\" height=\"14\" fill=\"#555\" /><rect x=\"88\" y=\"50\" width=\"8\" height=\"5\" fill=\"#E8B923\" rx=\".8\"/><text x=\"5\" y=\"70\" font-size=\"9\">🗑️</text><text x=\"65\" y=\"76\" font-size=\"19\">🧍</text></svg>"}, {"n": ["Living room", "Ruang tamu"], "f": ["Labels show the name, dose and expiry date so people take the right medicine.", "Label menunjukkan nama ubat, dos dan tarikh luput supaya orang mengambil ubat yang betul."], "it": [{"e": "📚", "d": 0, "p": [26, 14], "t": null}, {"e": "🍺", "d": 1, "p": [34, 66], "t": ["An adult’s drink left out. Alcohol is not safe for children. Tell an adult.", "Minuman milik orang dewasa dibiarkan tanpa pengawasan. Alkohol tidak selamat untuk kanak-kanak. Beritahu orang dewasa."]}, {"e": "🚬", "d": 1, "p": [60, 66], "t": ["Cigarettes left out. Don’t touch them. Smoke harms your lungs.", "Rokok dibiarkan terdedah. Jangan sentuh. Asap rokok merosakkan paru-paru."]}, {"e": "🧸", "d": 0, "p": [22, 49], "t": null}, {"e": "💊", "d": 1, "p": [88, 54], "t": ["Strange tablets lying out. Don’t touch them. Tell an adult in the house.", "Pil tidak dikenali dibiarkan terdedah. Jangan sentuh. Beritahu orang dewasa di rumah."]}, {"e": "🧳", "d": 1, "p": [15, 92], "t": ["A pill bottle with no label in a bag. Don’t touch it. Ask a parent.", "Botol pil tanpa label di dalam beg. Jangan sentuh. Tanya ibu bapa."]}, {"e": "🎮", "d": 0, "p": [80, 92], "t": null}], "bg": "<svg viewBox=\"0 0 100 105\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"105\" fill=\"#F6D7DE\" /><rect x=\"0\" y=\"0\" width=\"5\" height=\"68\" fill=\"#fff\" opacity=\".28\"/><rect x=\"10\" y=\"0\" width=\"5\" height=\"68\" fill=\"#fff\" opacity=\".28\"/><rect x=\"20\" y=\"0\" width=\"5\" height=\"68\" fill=\"#fff\" opacity=\".28\"/><rect x=\"30\" y=\"0\" width=\"5\" height=\"68\" fill=\"#fff\" opacity=\".28\"/><rect x=\"40\" y=\"0\" width=\"5\" height=\"68\" fill=\"#fff\" opacity=\".28\"/><rect x=\"50\" y=\"0\" width=\"5\" height=\"68\" fill=\"#fff\" opacity=\".28\"/><rect x=\"60\" y=\"0\" width=\"5\" height=\"68\" fill=\"#fff\" opacity=\".28\"/><rect x=\"70\" y=\"0\" width=\"5\" height=\"68\" fill=\"#fff\" opacity=\".28\"/><rect x=\"80\" y=\"0\" width=\"5\" height=\"68\" fill=\"#fff\" opacity=\".28\"/><rect x=\"90\" y=\"0\" width=\"5\" height=\"68\" fill=\"#fff\" opacity=\".28\"/><rect x=\"4\" y=\"21\" width=\"92\" height=\"3.2\" fill=\"#8B5A3C\" /><rect x=\"14\" y=\"24\" width=\"2\" height=\"5\" fill=\"#8B5A3C\" /><rect x=\"84\" y=\"24\" width=\"2\" height=\"5\" fill=\"#8B5A3C\" /><rect x=\"66\" y=\"12\" width=\"5\" height=\"9\" fill=\"#4FA3D1\" rx=\"1\"/><circle cx=\"68.5\" cy=\"10\" r=\"2.4\" fill=\"#F4A6C0\" opacity=\"1\" /><rect x=\"9\" y=\"31\" width=\"15\" height=\"13\" fill=\"#8B5A3C\" /><rect x=\"10.5\" y=\"32.5\" width=\"12\" height=\"10\" fill=\"#BFE5F7\" /><polygon points=\"10.5,42.5 15,37 19,42.5\" fill=\"#7CC070\"/><rect x=\"76\" y=\"30\" width=\"15\" height=\"17\" fill=\"#8B5A3C\" /><rect x=\"77.5\" y=\"31.5\" width=\"12\" height=\"14\" fill=\"#F9E4A8\" /><circle cx=\"83.5\" cy=\"38\" r=\"3.5\" fill=\"#F28C28\" opacity=\"1\" /><rect x=\"33\" y=\"25\" width=\"34\" height=\"1.2\" fill=\"#555\" /><rect x=\"38\" y=\"27\" width=\"24\" height=\"18\" fill=\"#fff\" /><rect x=\"40\" y=\"29\" width=\"20\" height=\"14\" fill=\"#BFE5F7\" /><path d=\"M50 29V43\" stroke=\"#fff\" stroke-width=\"0.8\" fill=\"none\" /><polygon points=\"34,26 46,26 38,46 34,46\" fill=\"#8E6FB0\"/><polygon points=\"66,26 54,26 62,46 66,46\" fill=\"#8E6FB0\"/><rect x=\"0\" y=\"68\" width=\"100\" height=\"37\" fill=\"#D5B58A\" /><path d=\"M0 76H100M0 84H100M0 92H100M0 100H100\" stroke=\"#BF9C6E\" stroke-width=\"0.4\" fill=\"none\" /><rect x=\"0\" y=\"66\" width=\"100\" height=\"2.5\" fill=\"#fff\" /><ellipse cx=\"50\" cy=\"90\" rx=\"46\" ry=\"14\" fill=\"#C0626B\" opacity=\"1\"/><ellipse cx=\"50\" cy=\"90\" rx=\"38\" ry=\"10\" fill=\"#E49AA3\" opacity=\"0.6\"/><path d=\"M6 90H94\" stroke=\"#fff\" stroke-width=\"0.3\" fill=\"none\" /><rect x=\"12\" y=\"50\" width=\"60\" height=\"16\" fill=\"#8E6FB0\" rx=\"4\"/><rect x=\"16\" y=\"42\" width=\"52\" height=\"12\" fill=\"#A687C7\" rx=\"4\"/><rect x=\"5\" y=\"46\" width=\"11\" height=\"22\" fill=\"#7A5C9E\" rx=\"4\"/><rect x=\"68\" y=\"46\" width=\"11\" height=\"22\" fill=\"#7A5C9E\" rx=\"4\"/><rect x=\"18\" y=\"49\" width=\"20\" height=\"9\" fill=\"#F28C28\" rx=\"3\"/><rect x=\"46\" y=\"49\" width=\"20\" height=\"9\" fill=\"#F2C26B\" rx=\"3\"/><rect x=\"14\" y=\"66\" width=\"2\" height=\"4\" fill=\"#5A3A1E\" /><rect x=\"66\" y=\"66\" width=\"2\" height=\"4\" fill=\"#5A3A1E\" /><rect x=\"23\" y=\"74\" width=\"52\" height=\"3\" fill=\"#8B5A3C\" rx=\"1\"/><rect x=\"26\" y=\"77\" width=\"2.5\" height=\"9\" fill=\"#5A3A1E\" /><rect x=\"70\" y=\"77\" width=\"2.5\" height=\"9\" fill=\"#5A3A1E\" /><rect x=\"22\" y=\"76\" width=\"54\" height=\"1\" fill=\"#6B4423\" /><rect x=\"79\" y=\"58\" width=\"18\" height=\"2.6\" fill=\"#8B5A3C\" rx=\"1\"/><rect x=\"81\" y=\"60\" width=\"1.6\" height=\"12\" fill=\"#5A3A1E\" /><rect x=\"93.4\" y=\"60\" width=\"1.6\" height=\"12\" fill=\"#5A3A1E\" /><rect x=\"81\" y=\"70\" width=\"14\" height=\"1.4\" fill=\"#5A3A1E\" /><rect x=\"88\" y=\"40\" width=\"1.2\" height=\"16\" fill=\"#555\" /><polygon points=\"83,40 94,40 91,32 86,32\" fill=\"#FFD54A\"/><text x=\"2\" y=\"70\" font-size=\"0\"></text></svg>"}, {"n": ["Park", "Taman"], "f": ["Only trained adults should pick up sharp objects like needles.", "Hanya orang dewasa yang terlatih boleh mengutip objek tajam seperti jarum."], "it": [{"e": "🪁", "d": 0, "p": [24, 22], "t": null}, {"e": "🥤", "d": 1, "p": [77, 46], "t": ["A drink left on the bench. Don’t drink it. Tell an adult.", "Minuman yang ditinggalkan di atas bangku. Jangan minum. Beritahu orang dewasa."]}, {"e": "🍫", "d": 1, "p": [44, 68], "t": ["A stranger offers a “special” chocolate. Say no and walk away.", "Orang yang tidak dikenali menawarkan coklat “istimewa”. Katakan tidak dan beredar."]}, {"e": "💉", "d": 1, "p": [14, 82], "t": ["A needle on the grass. Don’t touch it. Tell an adult so they can deal with it safely.", "Jarum di atas rumput. Jangan sentuh. Beritahu orang dewasa supaya mereka mengendalikannya dengan selamat."]}, {"e": "📦", "d": 1, "p": [62, 86], "t": ["A teen offers you money to carry a package. Say no and tell a trusted adult.", "Seorang remaja menawarkan wang supaya anda menghantar bungkusan. Katakan tidak dan beritahu orang dewasa yang dipercayai."]}, {"e": "⚽", "d": 0, "p": [38, 93], "t": null}, {"e": "🐕", "d": 0, "p": [86, 92], "t": null}], "bg": "<svg viewBox=\"0 0 100 105\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"105\" fill=\"#BFE5F7\" /><circle cx=\"86\" cy=\"12\" r=\"11\" fill=\"#FFE58A\" opacity=\"0.5\" /><circle cx=\"86\" cy=\"12\" r=\"7\" fill=\"#FFD54A\" opacity=\"1\" /><ellipse cx=\"18\" cy=\"12\" rx=\"11\" ry=\"3.5\" fill=\"#fff\" opacity=\"1\"/><ellipse cx=\"25\" cy=\"10\" rx=\"7\" ry=\"3.5\" fill=\"#fff\" opacity=\"1\"/><ellipse cx=\"58\" cy=\"26\" rx=\"10\" ry=\"3\" fill=\"#fff\" opacity=\"1\"/><ellipse cx=\"64\" cy=\"24\" rx=\"6\" ry=\"3\" fill=\"#fff\" opacity=\"1\"/><ellipse cx=\"25\" cy=\"52\" rx=\"42\" ry=\"14\" fill=\"#7CC070\" opacity=\"1\"/><ellipse cx=\"80\" cy=\"54\" rx=\"40\" ry=\"12\" fill=\"#6FAE5A\" opacity=\"1\"/><rect x=\"0\" y=\"54\" width=\"100\" height=\"51\" fill=\"#9ED08A\" /><rect x=\"0\" y=\"70\" width=\"100\" height=\"5\" fill=\"#8FC67B\" opacity=\".6\"/><rect x=\"0\" y=\"84\" width=\"100\" height=\"5\" fill=\"#8FC67B\" opacity=\".6\"/><rect x=\"0\" y=\"98\" width=\"100\" height=\"5\" fill=\"#8FC67B\" opacity=\".6\"/><polygon points=\"45,54 55,54 94,105 6,105\" fill=\"#EAD9A8\"/><path d=\"M47 56L22 105M53 56L78 105\" stroke=\"#D9C690\" stroke-width=\"0.6\" fill=\"none\" /><rect x=\"9\" y=\"38\" width=\"3\" height=\"16\" fill=\"#8B5A3C\" /><circle cx=\"10.5\" cy=\"32\" r=\"9\" fill=\"#4E9F5B\" opacity=\"1\" /><circle cx=\"5\" cy=\"38\" r=\"6\" fill=\"#4E9F5B\" opacity=\"1\" /><circle cx=\"16\" cy=\"38\" r=\"6\" fill=\"#4E9F5B\" opacity=\"1\" /><rect x=\"89\" y=\"40\" width=\"3\" height=\"14\" fill=\"#8B5A3C\" /><circle cx=\"90.5\" cy=\"34\" r=\"8\" fill=\"#4E9F5B\" opacity=\"1\" /><circle cx=\"85\" cy=\"39\" r=\"5.5\" fill=\"#4E9F5B\" opacity=\"1\" /><circle cx=\"96\" cy=\"39\" r=\"5.5\" fill=\"#4E9F5B\" opacity=\"1\" /><rect x=\"30\" y=\"46\" width=\"1.4\" height=\"12\" fill=\"#555\" /><rect x=\"46\" y=\"46\" width=\"1.4\" height=\"12\" fill=\"#555\" /><rect x=\"30\" y=\"46\" width=\"17\" height=\"1.2\" fill=\"#555\" /><path d=\"M33 47V54M43 47V54\" stroke=\"#555\" stroke-width=\"0.4\" fill=\"none\" /><rect x=\"31.5\" y=\"54\" width=\"3\" height=\"1.2\" fill=\"#C0392B\" /><rect x=\"41.5\" y=\"54\" width=\"3\" height=\"1.2\" fill=\"#2F6DB5\" /><rect x=\"68\" y=\"54\" width=\"18\" height=\"2\" fill=\"#8B5A3C\" /><rect x=\"68\" y=\"50\" width=\"18\" height=\"2\" fill=\"#8B5A3C\" /><rect x=\"69\" y=\"56\" width=\"1.5\" height=\"5\" fill=\"#5A3A1E\" /><rect x=\"83.5\" y=\"56\" width=\"1.5\" height=\"5\" fill=\"#5A3A1E\" /><text x=\"89\" y=\"62\" font-size=\"8\">🗑️</text><text x=\"58\" y=\"34\" font-size=\"6\">🦋</text><text x=\"72\" y=\"22\" font-size=\"6\">🐦</text><circle cx=\"8\" cy=\"74\" r=\"1.2\" fill=\"#F4A6C0\" opacity=\"1\" /><circle cx=\"30\" cy=\"66\" r=\"1.2\" fill=\"#fff\" opacity=\"1\" /><circle cx=\"72\" cy=\"72\" r=\"1.2\" fill=\"#FFD54A\" opacity=\"1\" /><circle cx=\"92\" cy=\"94\" r=\"1.2\" fill=\"#F4A6C0\" opacity=\"1\" /><circle cx=\"4\" cy=\"96\" r=\"1.2\" fill=\"#fff\" opacity=\"1\" /><circle cx=\"78\" cy=\"64\" r=\"1.2\" fill=\"#fff\" opacity=\"1\" /><circle cx=\"26\" cy=\"92\" r=\"1.2\" fill=\"#FFD54A\" opacity=\"1\" /><circle cx=\"94\" cy=\"76\" r=\"1.2\" fill=\"#fff\" opacity=\"1\" /><text x=\"26\" y=\"74\" font-size=\"19\">🧍</text></svg>"}];
+var P=[[16,16],[50,12],[84,16],[12,64],[38,74],[64,64],[88,74]];
+var T={
+en:{brand:"Spot the Danger",title:"Spot the Danger",intro:"Look at each place and tap everything that is not safe. Find 4 dangers in every scene!",
+ s1:"Look carefully at the scene.",s2:"Tap what looks unsafe. Safe things turn green.",s3:"Find all 4 dangers to win stars.",
+ start:"Start playing",scene:"Scene",of:"of",left:"Dangers left:",item:"Item",begin:"Tap everything that looks unsafe.",
+ safe:"That one is safe. Keep looking!",all:"You found all 4 dangers!",fact:"Fun fact",next:"Next scene",finish:"See my stars",
+ done:"Well done!",total:"You earned {n} of 12 stars.",again:"Play again",
+ help:"Who can you tell? A parent, a teacher or the school counsellor. You can always ask an adult for help.",
+ hon:"Hints: on",hoff:"Hints: off",m:["Keep practising!","Good try!","Great job!","Danger spotter hero!"]},
+ms:{brand:"Cari Bahaya",title:"Cari Bahaya",intro:"Lihat setiap tempat dan tekan semua perkara yang tidak selamat. Cari 4 bahaya dalam setiap situasi!",
+ s1:"Perhatikan situasi dengan teliti.",s2:"Tekan yang kelihatan tidak selamat. Yang selamat akan bertukar hijau.",s3:"Cari semua 4 bahaya untuk memenangi bintang.",
+ start:"Mula bermain",scene:"Situasi",of:"daripada",left:"Bahaya tinggal:",item:"Barang",begin:"Tekan semua yang kelihatan tidak selamat.",
+ safe:"Yang ini selamat. Teruskan mencari!",all:"Anda jumpa semua 4 bahaya!",fact:"Info menarik",next:"Situasi seterusnya",finish:"Lihat bintang saya",
+ done:"Syabas!",total:"Anda mendapat {n} daripada 12 bintang.",again:"Main semula",
+ help:"Siapa yang boleh anda beritahu? Ibu bapa, guru atau kaunselor sekolah. Anda sentiasa boleh meminta bantuan orang dewasa.",
+ hon:"Petunjuk: hidup",hoff:"Petunjuk: mati",m:["Teruskan berlatih!","Cubaan yang bagus!","Kerja yang hebat!","Wira pengesan bahaya!"]}
+};
+var lang="en",scr="start",si=0,st=[],mis=0,stars=[],msg=null,app=document.getElementById("sd-app");
+var easy=true;try{easy=localStorage.getItem("std-easy")!=="0"}catch(e){}
+
+function li(){return lang==="ms"?1:0}
+function setEasy(){easy=!easy;try{localStorage.setItem("std-easy",easy?"1":"0")}catch(e){}render()}
+function found(){return st.filter(function(x){return x===1}).length}
+function setLang(l){lang=l;render()}
+function go(){si=0;stars=[];newScene();scr="play";render();window.scrollTo(0,0)}
+function newScene(){st=[];mis=0;msg=null}
+function tap(i){var o=D[si].it[i];if(st[i]||found()===4)return;
+ if(o.d){st[i]=1;msg=i}else{st[i]=2;mis++;msg=i}
+ if(found()===4)stars[si]=mis<=1?3:mis<=3?2:1;
+ render()}
+function next(){si++;if(si>=D.length){scr="end"}else newScene();render();window.scrollTo(0,0)}
+function again(){scr="start";render();window.scrollTo(0,0)}
+function startView(t){return '<div class="panel"><h1>'+t.title+'</h1><p>'+t.intro+'</p><div class="steps"><div>1. '+t.s1+'</div><div>2. '+t.s2+'</div><div>3. '+t.s3+'</div></div><button class="go" onclick="SD.go()">'+t.start+'</button></div>'}
+function playView(t){
+ var sc=D[si],f=found(),h='<div class="meta"><span>'+t.scene+' '+(si+1)+' '+t.of+' '+D.length+': '+sc.n[li()]+'</span><span>'+t.left+' '+(4-f)+'</span></div>';
+ h+='<div style="text-align:right;margin:-2px 0 8px"><button class="chip" onclick="SD.setEasy()" aria-pressed="'+easy+'">💡 '+(easy?t.hon:t.hoff)+'</button></div><div class="stage">'+sc.bg;
+ sc.it.forEach(function(o,i){h+='<button class="it'+(st[i]===1?' d':st[i]===2?' s':' n'+(o.d&&easy?' hz':''))+'" style="left:'+o.p[0]+'%;top:'+o.p[1]+'%" onclick="SD.tap('+i+')" aria-label="'+t.item+' '+(i+1)+'">'+o.e+'</button>'});
+ h+='</div>';
+ var m=t.begin;if(msg!==null){var o=sc.it[msg];m=o.t?o.t[li()]:t.safe}
+ h+='<div class="fb">'+m+'</div>';
+ if(f===4){h+='<div class="fact"><b>⭐ '+t.all+'</b><br>💡 '+t.fact+': '+sc.f[li()]+'</div><button class="go" onclick="SD.next()">'+(si+1>=D.length?t.finish:t.next)+'</button>'}
+ return h}
+function endView(t){
+ var n=stars.reduce(function(a,b){return a+b},0),m=n>=10?3:n>=7?2:n>=4?1:0,s="";
+ for(var i=0;i<12;i+=4){}
+ s="⭐".repeat(Math.round(n/12*5))||"⭐";
+ return '<div class="panel" style="text-align:center"><div class="stars" aria-hidden="true">'+s+'</div><h2>'+t.done+' '+t.m[m]+'</h2><p style="color:var(--ink)">'+t.total.replace("{n}",n)+'</p><div class="help">'+t.help+'</div><button class="go" onclick="SD.again()">'+t.again+'</button></div>'}
+function render(){
+ var t=T[lang];document.documentElement.lang=lang;
+ 
+ app.innerHTML=scr==="start"?startView(t):scr==="play"?playView(t):endView(t)}
+render();
+
+return {go:go,next:next,again:again,setLang:setLang,render:render,toStart:function(){scr="start";render()},tap:tap,setEasy:setEasy};
+})();
+var App=(function(){
+var lang="en",mode="home",ICO={home:'<svg viewBox="0 0 24 24"><path d="M12 2L4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="currentColor"/><path d="M8.5 12l2.5 2.5L16 9.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',tl:'<svg viewBox="0 0 40 72"><rect x="4" y="2" width="32" height="68" rx="10" fill="#324A5F"/><circle cx="20" cy="17" r="9" fill="#C0392B"/><circle cx="20" cy="36" r="9" fill="#F2B705"/><circle cx="20" cy="55" r="9" fill="#2A8A4F"/></svg>',sd:'<svg viewBox="0 0 64 64"><circle cx="26" cy="26" r="17" fill="#CDEBE4" stroke="#FF6B4A" stroke-width="6"/><path d="M39 39L57 57" stroke="#FF6B4A" stroke-width="9" stroke-linecap="round"/><text x="26" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#0F3D3E" font-family="Arial,sans-serif">!</text></svg>'};
+try{var s=localStorage.getItem("dps-lang");if(s==="ms"||s==="en")lang=s}catch(e){}
+var H={en:{home:"Play Safe",sub:"Pick a game to learn how to stay safe.",tl:"Traffic Light Choices",sd:"Spot the Danger",tld:"Read each situation and pick green, yellow or red.",sdd:"Search each scene and tap everything that isn’t safe.",play:"Play",back:"Home",foot:"Drug Prevention Society"},
+ms:{home:"Bermain Selamat",sub:"Pilih satu permainan untuk belajar cara kekal selamat.",tl:"Pilihan Lampu Isyarat",sd:"Cari Bahaya",tld:"Baca setiap situasi dan pilih hijau, kuning atau merah.",sdd:"Perhatikan setiap situasi dan tekan semua perkara yang tidak selamat.",play:"Mula",back:"Laman Utama",foot:"Drug Prevention Society"}};
+function $(i){return document.getElementById(i)}
+function card(k,cls,ic){var t=H[lang];return '<button class="gcard '+cls+'" onclick="App.open(\''+k+'\')"><span class="gicon" aria-hidden="true">'+ic+'</span><span class="gt">'+t[k]+'</span><span class="gd">'+t[k+"d"]+'</span><span class="gb">'+t.play+'</span></button>'}
+function render(){var t=H[lang];document.documentElement.lang=lang;
+ $("root").className=mode;$("ico").innerHTML=ICO[mode];$("brand").textContent=mode==="home"?t.home:t[mode];document.title=mode==="home"?t.home:t[mode];
+ $("homebtn").hidden=mode==="home";$("homebtn").textContent="🏠 "+t.back;
+ $("b-en").setAttribute("aria-pressed",lang==="en");$("b-ms").setAttribute("aria-pressed",lang==="ms");
+ $("home").innerHTML='<div class="hero"><h1>'+t.home+'</h1><p>'+t.sub+'</p></div><div class="cards">'+card("tl","tlc",ICO_TL)+card("sd","sdc",ICO_SD)+'</div><p class="foot">'+t.foot+'</p>';
+ ["home","tl","sd"].forEach(function(k){$(k).hidden=k!==mode})}
+var ICO_TL=ICO.tl,ICO_SD=ICO.sd;
+function open(m){mode=m;if(m==="tl")TL.toStart();if(m==="sd")SD.toStart();render();window.scrollTo(0,0)}
+function setLang(l){lang=l;try{localStorage.setItem("dps-lang",l)}catch(e){}TL.setLang(l);SD.setLang(l);render()}
+TL.setLang(lang);SD.setLang(lang);render();
+return {open:open,setLang:setLang};
+})();
 </script>
 </body>
 </html>
